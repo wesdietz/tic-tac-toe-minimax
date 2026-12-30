@@ -7,18 +7,17 @@ public class TicTacToe {
 
     private static char player;
     private static char ai;
-    private static char[][] gameBoard;
+
     
     
     public static void main(String[] args) {
-    
+        char[][] gameBoard;
         gameBoard = new char[3][3];
         Scanner console = new Scanner(System.in);
-        int[] aiPlay = new int[2];
         boolean isWon = false;
         Random n = new Random();
         boolean isPlayerTurn = true;
-        int startingTurn = n.nextInt(0, 2);
+        int startingTurn = n.nextInt(2);
         
         if (startingTurn == 0) {
             System.out.println("You are Xs. You get to go first.");
@@ -32,7 +31,7 @@ public class TicTacToe {
             ai = 'X';
             
         }
-        
+        int[] aiPlay;
         while (!isWon) {
             List<Character> list = new ArrayList<>();
             for (char[] row : gameBoard) {
@@ -53,11 +52,16 @@ public class TicTacToe {
                 isWon = true;
             } else if (isPlayerTurn) {
                 System.out.print("Choose your play index: ");
+                
                 gameBoard[console.nextInt() - 1][console.nextInt() - 1] = player;
+                System.out.println("\nYour play:\n");
                 isPlayerTurn = false;
             } else {
+
                 aiPlay = findBestMove(gameBoard);
+                
                 gameBoard[aiPlay[0]][aiPlay[1]] = ai;
+                System.out.println("AIs play:\n");
                 isPlayerTurn = true;
             }
             
@@ -116,7 +120,7 @@ public class TicTacToe {
                     for (int j = 0; j < 3; j++) {
                         if (gameState[i][j] == '\0') {
                             gameState[i][j] = ai;
-                            bestScore = Math.max(minimax(gameState, !isMax), bestScore);
+                            bestScore = Math.max(minimax(gameState, false), bestScore);
                             gameState[i][j] = '\0';
                         }    
                            
@@ -129,7 +133,7 @@ public class TicTacToe {
                     for (int j = 0; j < 3; j++) {
                         if (gameState[i][j] == '\0') {
                             gameState[i][j] = player;
-                            bestScore = Math.min(minimax(gameState, !isMax), bestScore);
+                            bestScore = Math.min(minimax(gameState, true), bestScore);
                             gameState[i][j] = '\0';
                             
                             
